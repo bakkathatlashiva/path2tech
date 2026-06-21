@@ -1,0 +1,22 @@
+{
+  "name": "SkillProgress",
+  "type": "object",
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "description": "Unique identifier for the skill"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "skill_id",
+    "completed"
+  ]
+}

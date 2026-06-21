@@ -1,0 +1,37 @@
+{
+  "name": "DailyTask",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "DSA",
+        "Project",
+        "Learning",
+        "Revision",
+        "Application",
+        "Other"
+      ]
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "xp_reward": {
+      "type": "number",
+      "default": 10
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "date"
+  ]
+}

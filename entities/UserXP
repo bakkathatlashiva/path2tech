@@ -1,0 +1,35 @@
+{
+  "name": "UserXP",
+  "type": "object",
+  "properties": {
+    "total_xp": {
+      "type": "number",
+      "default": 0
+    },
+    "level": {
+      "type": "string",
+      "default": "Beginner"
+    },
+    "streak_days": {
+      "type": "number",
+      "default": 0
+    },
+    "last_activity_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "badges": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tasks_completed": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "total_xp"
+  ]
+}

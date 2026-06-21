@@ -1,0 +1,41 @@
+{
+  "name": "InternshipApplication",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Bookmarked",
+        "Applied",
+        "Assessment",
+        "Interview",
+        "Offer",
+        "Rejected"
+      ]
+    },
+    "applied_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "link": {
+      "type": "string"
+    },
+    "stipend": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company",
+    "role",
+    "status"
+  ]
+}

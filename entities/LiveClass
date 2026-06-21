@@ -1,0 +1,83 @@
+{
+  "name": "LiveClass",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "instructor": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "Web Dev",
+        "DSA",
+        "AI/ML",
+        "System Design",
+        "Data Science",
+        "Core CS",
+        "Career"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "time": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "meeting_link": {
+      "type": "string"
+    },
+    "recording_url": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "live",
+        "completed",
+        "cancelled"
+      ],
+      "default": "scheduled"
+    },
+    "capacity": {
+      "type": "number",
+      "default": 50
+    },
+    "enrolled_count": {
+      "type": "number",
+      "default": 0
+    },
+    "is_free": {
+      "type": "boolean",
+      "default": true
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "instructor",
+    "date",
+    "time"
+  ]
+}

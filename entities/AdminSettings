@@ -1,0 +1,27 @@
+{
+  "name": "AdminSettings",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "platform",
+        "features",
+        "ui",
+        "announcements",
+        "content"
+      ]
+    }
+  },
+  "required": [
+    "key",
+    "value",
+    "category"
+  ]
+}

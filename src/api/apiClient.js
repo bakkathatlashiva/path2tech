@@ -54,6 +54,11 @@ export const api = {
               method: "POST",
               body: query,
             }),
+          list: (query = {}) =>
+            apiFetch(`/entities/${entityName}/filter`, {
+              method: "POST",
+              body: typeof query === "object" ? query : {},
+            }),
           create: (obj) =>
             apiFetch(`/entities/${entityName}/create`, {
               method: "POST",

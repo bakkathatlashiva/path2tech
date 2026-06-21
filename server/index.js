@@ -35,6 +35,7 @@ app.get("/api/auth/me", async (req, res) => {
       career_goal: user.career_goal,
       current_year: user.current_year,
       onboarded: user.onboarded,
+      role: "admin",
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

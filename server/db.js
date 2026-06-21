@@ -154,6 +154,33 @@ async function updateDevUser(updates) {
 
 async function filterEntities(entityName, filter) {
   filter = filter || {};
+  if (entityName === "User") {
+    if (useSql) {
+      const rows = db
+        .prepare("SELECT id, email, name, branch, career_goal, current_year, onboarded, createdAt FROM users")
+        .all();
+      return rows.map((r) => ({
+        id: String(r.id),
+        email: r.email,
+        name: r.name,
+        full_name: r.name,
+        branch: r.branch || "",
+        career_goal: r.career_goal || "",
+        current_year: r.current_year || "",
+        onboarded: r.onboarded === 1,
+        role: "admin",
+        createdAt: r.createdAt,
+      }));
+    }
+    const store = loadStore();
+    return Object.values(store.users || {}).map((u) => ({
+      id: u._id || u.id,
+      ...u,
+      role: u.role || "admin",
+      full_name: u.name,
+    }));
+  }
+
   if (useSql) {
     const rows = db
       .prepare("SELECT id, data FROM entities WHERE entityName = ?")
